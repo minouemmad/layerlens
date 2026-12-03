@@ -1,53 +1,52 @@
-# Optical Absorption Simulation 
+# LayerLens
 
-![Application Screenshot](examples/Simulation.png)
+**See where the light goes.** An interpretable optics simulator for metal / semiconductor
+thin-film stacks: reflectance, transmittance, absorption **layer by layer**, and the field
+inside the device, checked against a real mid-infrared measurement.
 
+![Model vs measurement](docs/figures/measured_vs_model.png)
 
-## Features
-- Dual simulation modes for different experimental needs
-- Comprehensive material library(more to be added) with composition control
-- Advanced Drude model parameter adjustment
-- Experimental data import and comparison tools
+| 5,000 random stacks vs. `tmm` | Measured device, 2.5–12 µm | Unseen 7–12 µm band |
+|:---:|:---:|:---:|
+| agreement to **4×10⁻¹⁵** | RMSE **0.036** (from 0.166) | RMSE **0.053** |
 
-## Operation Modes
+## Quick start
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+Pick a sample, edit the layer table, and the plots update. Upload your own spectrum to
+compare, or fit a layer thickness to it.
 
-### 1. Standard Configuration
-**Structure**:
-1. Metal Contact (adjustable Drude parameters)
-2. DBR Stack (alternating layers)
-3. Active Layer
-4. Substrate
+On a remote cluster, run the app inside a compute job and forward port 8501 over SSH.
 
-**Drude Parameters**:
-'f0' = Oscillator strength
-'γ0' = Damping coefficient [eV]
-'ωp' = Plasma frequency [eV]
+### Or from Python
+```python
+import numpy as np
+from layerlens import Layer, Stack, Substrate, metal, semiconductor
 
-## 2. Manual Configuration
+stack = Stack([Layer("Au", metal("Au"), 100)], Substrate("GaSb", semiconductor("GaSb")))
+result = stack.solve(np.linspace(2500, 12000, 500))   # wavelengths in nm
+result["R"], result["A"], result["layer_A"]
+```
 
-### Customization Options:
-- Layer-by-layer structure design
-- Material selection from library
-- Composition adjustment for alloys
-- Thickness control for each layer
+## Layout
+```
+app.py           web interface
+layerlens/       solver, materials, stacks, fitting
+validation/      regenerates every figure and number here
+tests/           physics and UI tests
+data/            measured spectra
+docs/SCIENCE.md  models, assumptions, limitations
+references/      source n,k scripts (refractiveindex.info)
+```
 
-### Example Workflow:
-1. Add substrate layer (e.g., GaAs)
-2. Add active layers (e.g., AlGaAs QWs)
-3. Add top contacts (e.g., Au/Ti)
-4. Set measurement parameters
+```bash
+pytest tests
+python -m validation.run_validation
+```
 
-## Material Support
+Read [the models and their limits](docs/SCIENCE.md) before relying on a number.
 
-### Semiconductor Alloys
-
-| Material       | Composition Range | Bandgap Range (eV) | Refractive Index @ 1.5µm |
-|----------------|-------------------|--------------------|--------------------------|
-| AlₓGa₁₋ₓAs     | x = 0-1.0         | 1.42-2.16          | 3.3-2.9                  |
-| AlₓAs₁₋ₓSb     | x = 0-1.0         | 0.73-1.62          | 3.8-3.1                  |
-| AlₓGa₁₋ₓSb     | x = 0-1.0         | 0.73-1.60          | 3.8-3.2                  |
-
-## Experimental Data Comparison
-
-### Supported Formats:
-- CSV (wavelength, absorption)
+## License
+[MIT](LICENSE)

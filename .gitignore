@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+user_settings.json
+.streamlit/secrets.toml

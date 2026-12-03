@@ -1,0 +1,1 @@
+Third-party n,k scripts (mostly by M. Polyanskiy) from https://refractiveindex.info, whose database is released under CC0. The metal parameters in `layerlens/rakic_ld.json` were extracted from the Lorentz-Drude files here.
