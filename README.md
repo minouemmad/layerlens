@@ -1,6 +1,6 @@
 # LayerLens
 
-**See where the light goes.** An interpretable optics simulator for metal / semiconductor
+An interpretable optics simulator for metal / semiconductor
 thin-film stacks: reflectance, transmittance, absorption **layer by layer**, and the field
 inside the device, checked against a real mid-infrared measurement.
 
@@ -17,8 +17,6 @@ streamlit run app.py
 ```
 Pick a sample, edit the layer table, and the plots update. Upload your own spectrum to
 compare, or fit a layer thickness to it.
-
-On a remote cluster, run the app inside a compute job and forward port 8501 over SSH.
 
 ### Or from Python
 ```python
@@ -45,8 +43,6 @@ references/      source n,k scripts (refractiveindex.info)
 pytest tests
 python -m validation.run_validation
 ```
-
-Read [the models and their limits](docs/SCIENCE.md) before relying on a number.
 
 ## License
 [MIT](LICENSE)
